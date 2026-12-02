@@ -1,3 +1,28 @@
+## v4.2.0
+### Feat
+- add SMSEagle notification channel type
+- add calendar view (monthly/weekly) to the on-call page
+- add UTC offset for on-call times so shifts follow the creator's timezone
+- include phone numbers when fetching user emails
+- allow free-text tags in notification and escalation rules
+- add possibility to set a custom user for API keys
+- add OIDC roles to saved users
+- add page-size "all" for the alerts search view
+- add return-keys for alerts to reduce the amount of data sent
+- log database notices raised during schema setup
+
+### Fix
+- make user login and email case-insensitive
+- return HTTP 422 when an LDAP user is missing a required attribute
+- handle verify and CA bundle path in notification channels
+- allow updating notification channels
+- update names for users and groups in notification channel test
+- add correct phone numbers for my-link-xml notification history
+- add utf-8 encoding for link-mobility-xml
+- do not hide delete button when alerta runs without authentication
+- make color of icons on primary background white
+- show long item names in profile info
+
 ## V4.1.3
 ### Fix
 - keep note icon on same line as status chip in alert list
