@@ -49,13 +49,13 @@ fi
 if [ ! -f "${ALERTA_CONF_FILE}" ]; then
   # Add API key to client config, if required
   if [ "${AUTH_REQUIRED,,}" == "true" ]; then
-    if [ $INIT_LOG = true ]; then echo "# Auth enabled; add admin API key to client configuration."; fi
+    if [ $INIT_LOG = true ]; then echo "# Auth enabled; add alerta:system API key to client configuration."; fi
     HOUSEKEEPING_SCOPES="--scope read --scope write:alerts --scope admin:management --scope write:notification.rules --scope delete:alerts"
     if grep -qE 'CUSTOMER_VIEWS.*=.*True' ${ALERTA_SVR_CONF_FILE};then
       HOUSEKEEPING_SCOPES="--scope admin:alerts ${HOUSEKEEPING_SCOPES}"
     fi
     export API_KEY=$(alertad key \
-    --username "${ADMIN_USER}" \
+    --username "alerta:system" \
     ${HOUSEKEEPING_SCOPES} \
     --duration "${MAXAGE}" \
     --text "Housekeeping")
