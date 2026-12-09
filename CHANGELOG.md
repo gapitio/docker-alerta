@@ -1,3 +1,17 @@
+## v4.3.0
+### Feat
+- add endpoint to list alert attribute keys (`GET /alerts/attributes`)
+- list known alert attributes in the alerts filter, keeping attributes already used in the filter being edited
+- add reserved `alerta:system` user as owner of API keys used by the application itself
+- create the housekeeping API key for the `alerta:system` user instead of the first admin user
+
+### Fix
+- bind attribute keys and escape wildcards in attribute filters so values match literally
+- keep bind variables separate for array filters sharing a column, and support `field!=value` for array filters
+- treat alerts without custom tags as empty instead of dropping them in exclude filters
+- return an error when creating a user fails instead of silently ignoring it
+- return HTTP 400 instead of 500 when updating a user to a reserved login
+
 ## v4.2.0
 ### Feat
 - add SMSEagle notification channel type
